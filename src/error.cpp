@@ -18,7 +18,7 @@ int main() {
         "            <h1 class=\"text-danger\">Error.</h1>\n"
         "            <h2 class=\"text-danger\">An error occurred while processing your request.</h2>\n";
     
-    if (!requestId.empty() && requestId != "unknown") {
+    if (requestId != "unknown") {
         content += "            <p>\n"
                    "                <strong>Request ID:</strong> <code>" + requestId + "</code>\n"
                    "            </p>\n";

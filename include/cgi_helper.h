@@ -5,6 +5,8 @@
 #include <string>
 #include <map>
 #include <sstream>
+#include <cstdlib>
+#include <cstdio>
 
 class CGIHelper {
 public:
@@ -28,8 +30,8 @@ public:
         while (std::getline(ss, pair, '&')) {
             size_t pos = pair.find('=');
             if (pos != std::string::npos) {
-                std::string key = pair.substr(0, pos);
-                std::string value = pair.substr(pos + 1);
+                std::string key = urlDecode(pair.substr(0, pos));
+                std::string value = urlDecode(pair.substr(pos + 1));
                 params[key] = value;
             }
         }
@@ -43,7 +45,7 @@ public:
         for (size_t i = 0; i < str.length(); i++) {
             if (str[i] == '+') {
                 result += ' ';
-            } else if (str[i] == '%' && i + 2 < str.length()) {
+            } else if (str[i] == '%' && i + 1 < str.length() - 1) {
                 int value;
                 std::sscanf(str.substr(i + 1, 2).c_str(), "%x", &value);
                 result += static_cast<char>(value);
