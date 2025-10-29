@@ -1,0 +1,46 @@
+# C++ Build Artifacts
+cgi-bin/*.cgi
+*.o
+*.out
+*.exe
+
+# .NET Build Artifacts
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+
+# Visual Studio / Visual Studio Code
+.vs/
+.vscode/
+*.user
+*.userosscache
+*.sln.docstates
+*.suo
+*.user
+*.userprefs
+
+# Test Results
+[Tt]est[Rr]esult*/
+[Bb]uild[Ll]og.*
+
+# NuGet
+*.nuget.props
+*.nuget.targets
+packages/
+
+# ASP.NET Scaffolding
+ScaffoldingReadMe.txt
+
+# Temporary files
+/tmp/
+*.tmp
+*.temp
+*.html.tmp
+
+# OS Files
+.DS_Store
+Thumbs.db
+
+# CodeQL
+_codeql_detected_source_root
